@@ -8,25 +8,21 @@ public class ICPCcode4S {
         int start = 0;
         int ans = 0;
 
-        ArrayList<String> list = new ArrayList<>();
+        StringBuilder result = new StringBuilder();
 
         for (int i = 0; i < s.length(); i++) {
             if (s.charAt(i) == 'L')
-                count--;
-            else
                 count++;
+            else
+                count--;
 
             if (count == 0) {
-                list.add(s.substring(start, i + 1));
                 ans++;
+                result.append(s.substring(start, i + 1)).append("\n");
                 start = i + 1;
             }
         }
 
-        System.out.println(ans);
-
-        for (String str : list) {
-            System.out.print(str + " ");
-        }
+        System.out.println(ans + "\n" + result.toString().trim());
     }
 }
